@@ -39,6 +39,9 @@ await fastify.register(customLogger)
 //Rate limit
 await fastify.register(rateLimit)
 
+// Health check (exempt from rate limiting)
+fastify.get('/health', { config: { rateLimit: false } }, async () => ({ status: 'ok' }))
+
 // Register routers
 fastify.register(proxy)
 
